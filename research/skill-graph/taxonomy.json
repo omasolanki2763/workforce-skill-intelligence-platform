@@ -1,0 +1,337 @@
+{
+    "directed": true,
+    "multigraph": false,
+    "graph": {},
+    "nodes": [
+        {
+            "type": "Technical",
+            "id": "Programming"
+        },
+        {
+            "type": "Technical",
+            "id": "Data Engineering"
+        },
+        {
+            "type": "Technical",
+            "id": "Machine Learning"
+        },
+        {
+            "type": "Soft",
+            "id": "Soft Skills"
+        },
+        {
+            "type": "Domain",
+            "id": "Domain Knowledge"
+        },
+        {
+            "type": "Management",
+            "id": "Management"
+        },
+        {
+            "type": "Analytical",
+            "id": "Data Analysis"
+        },
+        {
+            "type": "Tool-based",
+            "id": "Data Visualization"
+        },
+        {
+            "type": "Technical",
+            "id": "Python"
+        },
+        {
+            "type": "Technical",
+            "id": "Java"
+        },
+        {
+            "type": "Technical",
+            "id": "C++"
+        },
+        {
+            "type": "Technical",
+            "id": "JavaScript"
+        },
+        {
+            "type": "Technical",
+            "id": "Pandas"
+        },
+        {
+            "type": "Technical",
+            "id": "Numpy"
+        },
+        {
+            "type": "Technical",
+            "id": "Django"
+        },
+        {
+            "type": "Technical",
+            "id": "FastAPI"
+        },
+        {
+            "type": "Technical",
+            "id": "Spring Boot"
+        },
+        {
+            "type": "Technical",
+            "id": "Hibernate"
+        },
+        {
+            "type": "Technical",
+            "id": "ETL"
+        },
+        {
+            "type": "Technical",
+            "id": "Data Warehousing"
+        },
+        {
+            "type": "Technical",
+            "id": "Big Data"
+        },
+        {
+            "type": "Technical",
+            "id": "Hadoop"
+        },
+        {
+            "type": "Technical",
+            "id": "Spark"
+        },
+        {
+            "type": "Technical",
+            "id": "Airflow"
+        },
+        {
+            "type": "Technical",
+            "id": "Snowflake"
+        },
+        {
+            "type": "Technical",
+            "id": "Scikit-Learn"
+        },
+        {
+            "type": "Technical",
+            "id": "Deep Learning"
+        },
+        {
+            "type": "Technical",
+            "id": "NLP"
+        },
+        {
+            "type": "Technical",
+            "id": "TensorFlow"
+        },
+        {
+            "type": "Technical",
+            "id": "PyTorch"
+        },
+        {
+            "type": "Soft",
+            "id": "Communication"
+        },
+        {
+            "type": "Soft",
+            "id": "Leadership"
+        },
+        {
+            "type": "Soft",
+            "id": "Teamwork"
+        },
+        {
+            "type": "Domain",
+            "id": "Finance"
+        },
+        {
+            "type": "Domain",
+            "id": "Healthcare"
+        },
+        {
+            "type": "Domain",
+            "id": "Retail"
+        },
+        {
+            "type": "Management",
+            "id": "Agile"
+        },
+        {
+            "type": "Management",
+            "id": "Scrum"
+        },
+        {
+            "type": "Management",
+            "id": "Project Management"
+        },
+        {
+            "type": "Analytical",
+            "id": "Statistics"
+        },
+        {
+            "type": "Analytical",
+            "id": "A/B Testing"
+        },
+        {
+            "type": "Analytical",
+            "id": "SQL"
+        },
+        {
+            "type": "Tool-based",
+            "id": "Tableau"
+        },
+        {
+            "type": "Tool-based",
+            "id": "PowerBI"
+        },
+        {
+            "type": "Tool-based",
+            "id": "Excel"
+        }
+    ],
+    "links": [
+        {
+            "source": "Programming",
+            "target": "Python"
+        },
+        {
+            "source": "Programming",
+            "target": "Java"
+        },
+        {
+            "source": "Programming",
+            "target": "C++"
+        },
+        {
+            "source": "Programming",
+            "target": "JavaScript"
+        },
+        {
+            "source": "Data Engineering",
+            "target": "ETL"
+        },
+        {
+            "source": "Data Engineering",
+            "target": "Data Warehousing"
+        },
+        {
+            "source": "Data Engineering",
+            "target": "Big Data"
+        },
+        {
+            "source": "Machine Learning",
+            "target": "Scikit-Learn"
+        },
+        {
+            "source": "Machine Learning",
+            "target": "Deep Learning"
+        },
+        {
+            "source": "Machine Learning",
+            "target": "NLP"
+        },
+        {
+            "source": "Soft Skills",
+            "target": "Communication"
+        },
+        {
+            "source": "Soft Skills",
+            "target": "Leadership"
+        },
+        {
+            "source": "Soft Skills",
+            "target": "Teamwork"
+        },
+        {
+            "source": "Domain Knowledge",
+            "target": "Finance"
+        },
+        {
+            "source": "Domain Knowledge",
+            "target": "Healthcare"
+        },
+        {
+            "source": "Domain Knowledge",
+            "target": "Retail"
+        },
+        {
+            "source": "Management",
+            "target": "Agile"
+        },
+        {
+            "source": "Management",
+            "target": "Project Management"
+        },
+        {
+            "source": "Data Analysis",
+            "target": "Statistics"
+        },
+        {
+            "source": "Data Analysis",
+            "target": "A/B Testing"
+        },
+        {
+            "source": "Data Analysis",
+            "target": "SQL"
+        },
+        {
+            "source": "Data Visualization",
+            "target": "Tableau"
+        },
+        {
+            "source": "Data Visualization",
+            "target": "PowerBI"
+        },
+        {
+            "source": "Data Visualization",
+            "target": "Excel"
+        },
+        {
+            "source": "Python",
+            "target": "Pandas"
+        },
+        {
+            "source": "Python",
+            "target": "Numpy"
+        },
+        {
+            "source": "Python",
+            "target": "Django"
+        },
+        {
+            "source": "Python",
+            "target": "FastAPI"
+        },
+        {
+            "source": "Java",
+            "target": "Spring Boot"
+        },
+        {
+            "source": "Java",
+            "target": "Hibernate"
+        },
+        {
+            "source": "ETL",
+            "target": "Airflow"
+        },
+        {
+            "source": "Data Warehousing",
+            "target": "Snowflake"
+        },
+        {
+            "source": "Big Data",
+            "target": "Hadoop"
+        },
+        {
+            "source": "Big Data",
+            "target": "Spark"
+        },
+        {
+            "source": "Deep Learning",
+            "target": "TensorFlow"
+        },
+        {
+            "source": "Deep Learning",
+            "target": "PyTorch"
+        },
+        {
+            "source": "Agile",
+            "target": "Scrum"
+        }
+    ]
+}
