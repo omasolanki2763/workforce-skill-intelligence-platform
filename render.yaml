@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: workforce-skill-intelligence
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: MONGODB_URI
+        sync: false        # MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false        # optional
+      - key: CLIENT_URL
+        sync: false        # https://<your-service>.onrender.com
