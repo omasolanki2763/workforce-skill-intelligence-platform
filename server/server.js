@@ -24,6 +24,7 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 const app = express();
 
 // ─── Security Headers ─────────────────────────────────────────
+app.set('trust proxy', 1); // behind Render's proxy (correct client IPs for rate limiting)
 app.use(helmet());
 
 // ─── CORS ─────────────────────────────────────────────────────
@@ -155,6 +156,13 @@ app.use('/api/dashboard', require('./routes/dashboard'));
 
 // Job progress SSE
 app.use('/api/progress', require('./routes/progress'));
+
+// ─── Serve built frontend (single-service deploy) ─────────────
+const clientDist = path.join(__dirname, '../client/dist');
+if (require('fs').existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get(/^\/(?!api\/|uploads\/).*/, (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+}
 
 // ─── Global Error Handler ──────────────────────────────────────
 app.use(require('./middleware/errorHandler'));
