@@ -115,3 +115,13 @@ npm run test:integration  # auth, users, fitness, skillGap, dashboard
 ```
 
 Tests use an in-memory MongoDB instance — no live database connection required.
+
+---
+
+## Deploy (single service on Render)
+
+The root `Dockerfile` builds the React app and serves it from Express alongside the API and Python engines. It installs only `python/requirements-deploy.txt` (no torch), so it fits Render's free 512 MB instance; heavy NLP features fall back to local mode or Gemini.
+
+1. Create a free MongoDB Atlas cluster and seed it once: `cd server && MONGODB_URI="<atlas-uri>" npm run seed`
+2. On Render: **New → Blueprint** → pick this repo (uses `render.yaml`), then fill in `MONGODB_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CLIENT_URL` and optionally `GEMINI_API_KEY`.
+3. Pushing to `main` redeploys automatically.
