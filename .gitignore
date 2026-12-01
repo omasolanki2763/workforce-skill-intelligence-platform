@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.log
+dist/
+uploads/
+*.joblib
+__pycache__/
+*.pyc
+*.db
+*.db.bak
+.DS_Store
+Thumbs.db
+.claude/
+.venv/
