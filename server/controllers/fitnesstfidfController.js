@@ -85,7 +85,7 @@ const uploadAndCompute = async (req, res) => {
             process.env.PYTHON_FITNESS_DIR || path.join(__dirname, '../../python/fitness-tfidf'),
             'main.py'
         );
-        const pythonProcess = spawn('py', [pythonScriptPath], {
+        const pythonProcess = spawn(process.env.PYTHON_CMD || 'py', [pythonScriptPath], {
             cwd: path.dirname(pythonScriptPath),
         });
 

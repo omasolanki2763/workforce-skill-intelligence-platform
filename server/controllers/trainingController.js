@@ -66,7 +66,7 @@ const runTrainingInternally = async () => {
         // 3. Initiate Python Training Script
         return new Promise((resolve, reject) => {
             const scriptPath = path.join(__dirname, '../../python/fitness-allocation/learning/train_weights.py');
-            const pythonProcess = spawn('python', [scriptPath]);
+            const pythonProcess = spawn(process.env.PYTHON_CMD || 'python', [scriptPath]);
 
             let outputData = '';
             let errorData = '';
