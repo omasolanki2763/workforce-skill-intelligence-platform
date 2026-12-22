@@ -1,0 +1,129 @@
+# Continuous integration: every pull request and every push to main must pass
+# these checks. Branch protection only needs to require the final "ci-pass" job.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only token: no job here needs to write to the repository.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Same Node major version as the Docker image (node:20-slim), so CI tests what ships.
+  NODE_VERSION: "20"
+  GITLEAKS_IMAGE: zricethezav/gitleaks:v8.30.1
+
+jobs:
+  secret-scan:
+    name: Secret scan (full history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # every commit, not just the latest one
+      - name: Scan git history for committed secrets
+        run: docker run --rm -v "$PWD:/repo:ro" "$GITLEAKS_IMAGE" git /repo --redact --no-banner
+
+  server-tests:
+    name: Server tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+
+  client-build:
+    name: Client build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+  docker-smoke:
+    name: Docker image boots
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      IMAGE_TAG: workforce-platform:ci
+      APP_PORT: "8000"
+      BOOT_TIMEOUT_SECONDS: "90"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker build --tag "$IMAGE_TAG" .
+      - name: Start the container
+        # Throwaway values that exist only inside this CI run; they are not real secrets.
+        run: >-
+          docker run --detach --name app --network host
+          --env MONGODB_URI=mongodb://localhost:27017/ci_smoke
+          --env JWT_SECRET=ci-only-jwt-secret-not-used-anywhere-else
+          --env ADMIN_EMAIL=ci-admin@example.com
+          --env ADMIN_PASSWORD=ci-only-admin-password
+          --env PORT="$APP_PORT"
+          "$IMAGE_TAG"
+      - name: Wait for the home page to answer
+        run: |
+          for second in $(seq 1 "$BOOT_TIMEOUT_SECONDS"); do
+            if curl --silent --fail "http://localhost:$APP_PORT/" > /dev/null; then
+              echo "Home page answered after ${second}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Home page did not answer within ${BOOT_TIMEOUT_SECONDS}s"
+          exit 1
+      - name: Show container logs
+        if: always()
+        run: docker logs app
+
+  ci-pass:
+    name: ci-pass
+    if: always() # run even when a job above failed, so it can report the failure
+    needs: [secret-scan, server-tests, client-build, docker-smoke]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every required job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              echo "At least one required job did not succeed."
+              exit 1
+            fi
+          done
