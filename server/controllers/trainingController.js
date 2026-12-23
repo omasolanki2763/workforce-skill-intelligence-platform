@@ -1,4 +1,5 @@
 const { spawn } = require('child_process');
+const { resolvePythonCommand } = require('../services/pythonBridge');
 const path = require('path');
 const FitnessAllocation = require('../models/FitnessAllocation');
 
@@ -66,7 +67,7 @@ const runTrainingInternally = async () => {
         // 3. Initiate Python Training Script
         return new Promise((resolve, reject) => {
             const scriptPath = path.join(__dirname, '../../python/fitness-allocation/learning/train_weights.py');
-            const pythonProcess = spawn(process.env.PYTHON_CMD || 'python', [scriptPath]);
+            const pythonProcess = spawn(resolvePythonCommand(), [scriptPath]);
 
             let outputData = '';
             let errorData = '';

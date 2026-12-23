@@ -44,22 +44,32 @@ describe('pythonBridge', () => {
     const sleepScript = path.join(os.tmpdir(), 'sleep_test.py');
     fs.writeFileSync(sleepScript, 'import time\ntime.sleep(200)\n');
     try {
-      const shortTimeoutBridge = {
-        ...pythonBridge,
-        run: (scriptPath, input) =>
-          new Promise((_, reject) => {
-            const { spawn } = require('child_process');
-            const proc = spawn('py', [scriptPath]);
-            const timer = setTimeout(() => {
-              proc.kill();
-              reject(new Error('Python script timed out'));
-            }, 200);
-            proc.on('exit', () => clearTimeout(timer));
-          }),
-      };
-      await expect(shortTimeoutBridge.run(sleepScript, {})).rejects.toThrow('timed out');
+      await expect(
+        pythonBridge.run(sleepScript, {}, { timeoutMs: 300 })
+      ).rejects.toThrow('timed out');
     } finally {
       if (fs.existsSync(sleepScript)) fs.unlinkSync(sleepScript);
     }
+  });
+});
+
+describe('resolvePythonCommand', () => {
+  const { resolvePythonCommand } = require('../../../services/pythonBridge');
+
+  it('uses PYTHON_CMD when it is set', () => {
+    expect(resolvePythonCommand({ env: { PYTHON_CMD: 'python3.11' }, platform: 'linux' })).toBe('python3.11');
+  });
+
+  it('falls back to the py launcher on Windows', () => {
+    expect(resolvePythonCommand({ env: {}, platform: 'win32' })).toBe('py');
+  });
+
+  it('falls back to python3 on Linux and macOS', () => {
+    expect(resolvePythonCommand({ env: {}, platform: 'linux' })).toBe('python3');
+    expect(resolvePythonCommand({ env: {}, platform: 'darwin' })).toBe('python3');
+  });
+
+  it('ignores an empty PYTHON_CMD', () => {
+    expect(resolvePythonCommand({ env: { PYTHON_CMD: '' }, platform: 'linux' })).toBe('python3');
   });
 });

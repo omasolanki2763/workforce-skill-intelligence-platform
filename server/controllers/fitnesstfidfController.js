@@ -4,6 +4,7 @@
  */
 
 const { spawn } = require('child_process');
+const { resolvePythonCommand } = require('../services/pythonBridge');
 const path = require('path');
 const fs = require('fs');
 const { randomUUID } = require('crypto');
@@ -85,7 +86,7 @@ const uploadAndCompute = async (req, res) => {
             process.env.PYTHON_FITNESS_DIR || path.join(__dirname, '../../python/fitness-tfidf'),
             'main.py'
         );
-        const pythonProcess = spawn(process.env.PYTHON_CMD || 'py', [pythonScriptPath], {
+        const pythonProcess = spawn(resolvePythonCommand(), [pythonScriptPath], {
             cwd: path.dirname(pythonScriptPath),
         });
 

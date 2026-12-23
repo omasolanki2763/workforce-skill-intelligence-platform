@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { spawn } = require('child_process');
+const { resolvePythonCommand } = require('../services/pythonBridge');
 const path = require('path');
 const User = require('../models/User');
 const AiAuditRecord = require('../models/AiAuditRecord');
@@ -47,9 +48,9 @@ router.post('/merit-mode', authMiddleware, adminMiddleware, async (req, res) => 
             };
         });
 
-        // 3. Invoke Python AI engine (using 'py' for Windows compatibility)
+        // 3. Invoke Python AI engine
         const pythonScriptPath = path.join(process.env.PYTHON_FITNESS_DIR ? path.join(process.env.PYTHON_FITNESS_DIR, '../normalization') : path.join(__dirname, '../../python/normalization'), 'main.py');
-        const pythonProcess = spawn(process.env.PYTHON_CMD || 'py', [pythonScriptPath], {
+        const pythonProcess = spawn(resolvePythonCommand(), [pythonScriptPath], {
             cwd: path.dirname(pythonScriptPath)
         });
 
@@ -253,7 +254,7 @@ router.post('/generate-meritlist', authMiddleware, adminMiddleware, async (req, 
 
         // 3. Invoke Evolution Engine
         const pythonScriptPath = path.join(__dirname, '../../python/normalization/finalmerit/main.py');
-        const pythonProcess = spawn(process.env.PYTHON_CMD || 'py', [pythonScriptPath], {
+        const pythonProcess = spawn(resolvePythonCommand(), [pythonScriptPath], {
             cwd: path.dirname(pythonScriptPath)
         });
 
@@ -533,7 +534,7 @@ router.post('/run-fitness', authMiddleware, adminMiddleware, async (req, res) =>
 
         // 5. Spawn Python fitness engine
         const pythonScriptPath = path.join(__dirname, '../../python/fitness-allocation/run_fitness.py');
-        const pythonProcess = spawn(process.env.PYTHON_CMD || 'py', [pythonScriptPath], {
+        const pythonProcess = spawn(resolvePythonCommand(), [pythonScriptPath], {
             cwd: path.dirname(pythonScriptPath)
         });
 
